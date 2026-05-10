@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIDLOCK X - Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div id="bootOverlay">
+    <div class="boot-panel">
+      <h1>GRIDLOCK <span>X</span></h1>
+      <p id="settingsReadout">Loading saved settings...</p>
+      <p class="help">W A S D = movement · Mouse = look around · Esc = pause/unlock mouse · R = toggle radar</p>
+      <button id="enterBtn">Enter Simulation</button>
+      <button id="gameSettingsBtn">Settings</button>
+      <button id="backBtn">Back to Menu</button>
+    </div>
+  </div>
+
+  <div id="winOverlay" class="hidden">
+    <div class="win-panel">
+      <div class="boot-tag">Mission Complete</div>
+      <h2>YOU ESCAPED</h2>
+      <p>You reached the exit and completed the maze.</p>
+      <div class="win-buttons">
+        <button id="restartBtn">Play Again</button>
+        <button id="menuBtn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loseOverlay" class="hidden">
+    <div class="lose-panel">
+      <div class="boot-tag">Trap Triggered</div>
+      <h2 id="loseTitle">LASER HIT</h2>
+      <p id="loseText">You were caught by an active laser barrier.</p>
+      <div class="win-buttons">
+        <button id="retryBtn">Try Again</button>
+        <button id="loseMenuBtn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-box" id="difficultyHud">Difficulty: Normal</div>
+    <div class="hud-box" id="radarHud">Radar: ON</div>
+    <div class="hud-box" id="droneHud">Drone: ON</div>
+  </div>
+
+  <div id="radarWrap" class="radar-wrap hidden">
+    <div class="radar-title">LOCAL RADAR</div>
+    <canvas id="radarCanvas" width="180" height="180"></canvas>
+    <div class="radar-note">Short-range only</div>
+  </div>
+
+
+  <section class="game-settings-modal hidden" id="gameSettingsModal" aria-hidden="true">
+    <div class="game-settings-backdrop" id="gameSettingsBackdrop"></div>
+    <div class="game-settings-panel" role="dialog" aria-modal="true" aria-labelledby="gameSettingsTitle">
+      <div class="game-settings-header">
+        <div>
+          <div class="boot-tag">Pause Menu</div>
+          <h2 id="gameSettingsTitle">Game Settings</h2>
+        </div>
+        <button class="game-settings-close" id="closeGameSettingsBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="game-settings-grid">
+        <div class="game-settings-card">
+          <h3>Gameplay</h3>
+
+          <div class="game-setting-row">
+            <span>Radar</span>
+            <button class="game-toggle-btn active" id="gameRadarToggleBtn">On</button>
+          </div>
+
+          <div class="game-setting-row">
+            <span>AI Drone Enemy</span>
+            <button class="game-toggle-btn active" id="gameDroneToggleBtn">On</button>
+          </div>
+
+          <p class="game-settings-note">
+            Difficulty is locked during the current maze because the map is already generated.
+          </p>
+        </div>
+
+        <div class="game-settings-card">
+          <h3>Actions</h3>
+          <button class="game-settings-action primary-action" id="resumeFromSettingsBtn">Resume Game</button>
+          <button class="game-settings-action secondary-action" id="settingsBackMenuBtn">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

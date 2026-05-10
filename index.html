@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIDLOCK X</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="ambientAudio" loop preload="auto" autoplay playsinline>
+    <source src="ambient.wav" type="audio/wav" />
+  </audio>
+
+  <div class="grid"></div>
+  <div class="scanline"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+
+  <main class="frame">
+    <section class="panel">
+      <div class="topbar">
+        <span>GRIDLOCK X</span>
+        <span>Escape Sequence Ready</span>
+      </div>
+
+      <div class="content">
+        <div class="hero">
+          <div class="tag">3D Sci‑Fi Maze</div>
+          <h1 class="logo">GRIDLOCK <span class="x">X</span></h1>
+          <p class="subtitle">Escape the locked network.</p>
+          <p class="desc">
+            The player explores a futuristic labyrinth, avoids laser traps, uses radar to stay oriented,
+            and later faces teleport zones and an AI drone while searching for the exit.
+          </p>
+
+          <div class="buttons">
+            <button class="primary" id="startBtn">Start Game</button>
+            <button class="secondary" id="settingsBtn">Settings</button>
+            <button class="danger" id="exitBtn">Exit</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="mini-title">Features</div>
+
+          <div class="feature">
+            <h3>Laser Traps</h3>
+            <p>Timed laser barriers that force the player to move carefully through the maze.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Radar System</h3>
+            <p>A navigation aid that reveals nearby structure and helps the player recover orientation.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Teleport Zones + AI Drone</h3>
+            <p>Teleport zones move the player to another location in the maze, while the AI drone patrols the maze and starts chasing the player when it detects them.</p>
+          </div>
+
+          <div class="volume-box">
+            <div class="volume-row">
+              <div class="volume-label">Audio Volume</div>
+              <div class="volume-right">
+                <button class="speaker-btn" id="muteBtn" aria-label="Mute or unmute audio" title="Mute / Unmute">
+                  <svg id="speakerOn" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 3.23v17.54a1 1 0 0 1-1.64.77L7.91 18H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3.91l4.45-3.54A1 1 0 0 1 14 3.23Zm3.54 4.05a1 1 0 0 1 1.41 0 6.98 6.98 0 0 1 0 9.88 1 1 0 1 1-1.41-1.42 4.98 4.98 0 0 0 0-7.04 1 1 0 0 1 0-1.42Zm-2.83 2.83a1 1 0 0 1 1.41 0 2.98 2.98 0 0 1 0 4.22 1 1 0 0 1-1.41-1.41.98.98 0 0 0 0-1.4 1 1 0 0 1 0-1.41Z"/>
+                  </svg>
+                  <svg id="speakerOff" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+                    <path d="M14 3.23v17.54a1 1 0 0 1-1.64.77L7.91 18H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3.91l4.45-3.54A1 1 0 0 1 14 3.23Zm4.48 4.36a1 1 0 0 1 0 1.41L15.89 11.6l2.59 2.59a1 1 0 1 1-1.41 1.41L14.48 13l-2.59 2.6a1 1 0 0 1-1.41-1.42L13.06 11.6l-2.58-2.59a1 1 0 1 1 1.41-1.41l2.59 2.58 2.59-2.58a1 1 0 0 1 1.41 0Z"/>
+                  </svg>
+                </button>
+                <div class="volume-value" id="volumeValue">100%</div>
+              </div>
+            </div>
+            <input type="range" id="volumeSlider" min="0" max="100" value="100" />
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <span>GRIDLOCK X / 2026</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="settings-modal hidden" id="settingsModal" aria-hidden="true">
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+    <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-header">
+        <div>
+          <div class="mini-title">Control Panel</div>
+          <h2 id="settingsTitle">Settings</h2>
+        </div>
+        <button class="close-settings" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Audio</h3>
+
+          <div class="setting-row">
+            <span>Master Volume</span>
+            <span class="value-badge" id="settingsVolumeValue">100%</span>
+          </div>
+          <input type="range" id="settingsVolumeSlider" min="0" max="100" value="100" />
+
+          <div class="setting-row toggle-row">
+            <span>Mute Audio</span>
+            <button class="toggle-btn" id="settingsMuteBtn">Off</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Visuals</h3>
+
+          <div class="setting-row toggle-row">
+            <span>Grid Animation</span>
+            <button class="toggle-btn active" id="gridToggleBtn">On</button>
+          </div>
+
+          <div class="setting-row toggle-row">
+            <span>Glow Effects</span>
+            <button class="toggle-btn active" id="glowToggleBtn">On</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Gameplay Preview</h3>
+
+          <div class="setting-row">
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option>Normal</option>
+              <option>Hard</option>
+              <option>Extreme</option>
+            </select>
+          </div>
+
+          <div class="setting-row toggle-row">
+            <span>Show Radar by Default</span>
+            <button class="toggle-btn active" id="radarToggleBtn">On</button>
+          </div>
+
+          <div class="setting-row toggle-row">
+            <span>AI Drone Enemy</span>
+            <button class="toggle-btn active" id="droneToggleBtn">On</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Menu Actions</h3>
+          <button class="settings-action primary-wide" id="saveSettingsBtn">Save Settings</button>
+          <button class="settings-action secondary-wide" id="backSettingsBtn">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
